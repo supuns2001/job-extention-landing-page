@@ -1,0 +1,141 @@
+---
+// TODO: Have this reviewed before publishing.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { CONTACT_EMAIL, SITE_CONFIG } from '../config';
+
+const isPlaceholderEmail = CONTACT_EMAIL.startsWith('[') && CONTACT_EMAIL.endsWith(']');
+---
+
+<BaseLayout
+  title={`Terms of Use — ${SITE_CONFIG.name}`}
+  description="Plain-English Terms of Use for the Job Alert LK Chrome extension: free to use, provided as is, no affiliation with supported Sri Lankan job portals."
+>
+  <Header slot="header" />
+
+  <section class="py-12 sm:py-16 lg:py-20">
+    <Container>
+      <article class="mx-auto max-w-[720px] space-y-8 text-base leading-[1.75] text-muted">
+        <header class="border-b border-line pb-8">
+          <a
+            href="/"
+            class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-deep underline underline-offset-4 transition-colors hover:text-ink"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            Back to {SITE_CONFIG.name}
+          </a>
+
+          <p class="mt-6 text-xs font-bold uppercase tracking-widest text-olive-text">
+            LEGAL
+          </p>
+          <h1
+            class="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl"
+          >
+            Terms of Use
+          </h1>
+          <p class="mt-3 text-sm text-muted">
+            Last updated: December 13, 2026 [CONFIRM: update date before publishing]
+          </p>
+        </header>
+
+        <section class="space-y-3" aria-labelledby="free-to-use">
+          <h2 id="free-to-use" class="font-display text-2xl font-semibold text-ink">
+            1. Free to use
+          </h2>
+          <p>
+            {SITE_CONFIG.name} is free to install and use on Google Chrome, Brave, Microsoft Edge,
+            and compatible Chromium-based browsers. There are no subscription fees or paid tiers.
+          </p>
+        </section>
+
+        <section class="space-y-3" aria-labelledby="provided-as-is">
+          <h2 id="provided-as-is" class="font-display text-2xl font-semibold text-ink">
+            2. Provided "as is"
+          </h2>
+          <p>
+            The extension and this website are provided "as is" and "as available", without
+            warranties of any kind, express or implied. While the extension checks the supported
+            sites every 15 minutes in the background, we cannot guarantee uninterrupted service,
+            that every vacancy will be detected immediately, or that third-party job websites will
+            remain available or keep the same page structure.
+          </p>
+        </section>
+
+        <section class="space-y-3" aria-labelledby="third-party-listings">
+          <h2 id="third-party-listings" class="font-display text-2xl font-semibold text-ink">
+            3. Job listings belong to their respective sites
+          </h2>
+          <p>
+            All job postings, titles, company details, deadlines, and application forms belong to
+            their respective job portals and employers. Opening a job from a notification or from
+            the extension popup takes you directly to the original listing on that job site. You are
+            responsible for verifying vacancy details and following each site's own terms when
+            applying.
+          </p>
+        </section>
+
+        <section class="space-y-3" aria-labelledby="no-affiliation">
+          <h2 id="no-affiliation" class="font-display text-2xl font-semibold text-ink">
+            4. No affiliation
+          </h2>
+          <p>
+            {SITE_CONFIG.name} is an independent browser extension and is not affiliated with,
+            endorsed by, sponsored by, or officially connected to TopJobs.lk, Xpress.jobs,
+            Rooster.jobs, TimesJobs.lk, or Jobseeker.lk. All trademarks and site names belong to
+            their respective owners.
+          </p>
+        </section>
+
+        <section class="space-y-3" aria-labelledby="updates">
+          <h2 id="updates" class="font-display text-2xl font-semibold text-ink">
+            5. Updates to the extension and these terms
+          </h2>
+          <p>
+            The developer may update, improve, change, or discontinue features of the extension or
+            revise these Terms of Use at any time — for example, to adapt to changes on the
+            supported job portals or browser platform updates. Continued use of the extension after
+            changes are published means you accept the updated terms.
+          </p>
+        </section>
+
+        <section class="space-y-3" aria-labelledby="terms-contact">
+          <h2 id="terms-contact" class="font-display text-2xl font-semibold text-ink">
+            6. Contact
+          </h2>
+          <p>
+            If you have questions about these Terms of Use, please email{' '}
+            {
+              isPlaceholderEmail ? (
+                <strong class="font-semibold text-ink">{CONTACT_EMAIL}</strong>
+              ) : (
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  class="font-medium text-deep underline underline-offset-4 hover:text-ink"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              )
+            }
+            .
+          </p>
+        </section>
+      </article>
+    </Container>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

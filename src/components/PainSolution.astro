@@ -1,0 +1,46 @@
+---
+import Container from './Container.astro';
+---
+
+<section aria-labelledby="why-heading" class="py-16 sm:py-20">
+  <Container>
+    <div class="max-w-2xl">
+      <h2
+        id="why-heading"
+        class="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl"
+      >
+        Why you need this
+      </h2>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+      <!-- THE OLD WAY -->
+      <article class="flex flex-col rounded-2xl border-2 border-dashed border-olive bg-paper p-7 sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-olive-text">
+          THE OLD WAY
+        </p>
+        <h3 class="mt-3 font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
+          Five tabs, every morning.
+        </h3>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          Open five job sites, refresh them one by one, and still find out about a vacancy after
+          the deadline has passed.
+        </p>
+      </article>
+
+      <!-- THE SMART WAY -->
+      <article class="flex flex-col rounded-2xl bg-deep p-7 text-white shadow-card sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-sand">
+          THE SMART WAY
+        </p>
+        <h3 class="mt-3 font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
+          It works quietly in the background.
+        </h3>
+        <p class="mt-4 text-base leading-relaxed text-white sm:text-lg">
+          Set keywords like React, Intern or Accountant. When a matching job lands, you get a
+          notification right away.
+        </p>
+      </article>
+    </div>
+  </Container>
+</section>

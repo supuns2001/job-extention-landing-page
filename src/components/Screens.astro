@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import alertsImg from '../assets/alerts.png';
+import filtersImg from '../assets/filters.png';
+import sitesImg from '../assets/sites.png';
+import Container from './Container.astro';
+
+interface ScreenItem {
+  title: string;
+  caption: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const screens: ScreenItem[] = [
+  {
+    title: 'Alerts',
+    caption: 'Every matched vacancy lands in one clean feed ready to open and apply.',
+    image: alertsImg,
+    alt: 'Job Alert LK Alerts tab displaying matched job vacancies from Sri Lankan job portals',
+  },
+  {
+    title: 'Filters',
+    caption: 'Select from 31 categories or add custom keywords like React, WSO2, or Remote.',
+    image: filtersImg,
+    alt: 'Job Alert LK Filters tab showing category toggles and custom keyword chips',
+  },
+  {
+    title: 'Sites',
+    caption: 'Toggle any of the five Sri Lankan job portals on or off with one click.',
+    image: sitesImg,
+    alt: 'Job Alert LK Sites tab listing TopJobs.lk, Xpress.jobs, Rooster.jobs, TimesJobs.lk, and Jobseeker.lk',
+  },
+];
+---
+
+<section aria-labelledby="screens-heading" class="border-t border-line-soft py-16 sm:py-20">
+  <Container>
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-olive-text">
+        INSIDE THE EXTENSION
+      </p>
+      <h2
+        id="screens-heading"
+        class="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl"
+      >
+        See it in action
+      </h2>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+      {
+        screens.map((screen) => (
+          <figure class="flex flex-col overflow-hidden rounded-2xl border border-sand bg-paper shadow-soft">
+            <div class="border-b border-line-soft bg-sand-light p-3 lg:p-4">
+              <Image
+                src={screen.image}
+                alt={screen.alt}
+                width={screen.image.width}
+                height={screen.image.height}
+                widths={[360, 760]}
+                sizes="(max-width: 767px) calc(100vw - 3.5rem), 340px"
+                format="webp"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full rounded-xl border border-line-soft bg-white"
+              />
+            </div>
+            <figcaption class="p-5 lg:p-6">
+              <h3 class="font-display text-xl font-semibold text-ink">
+                {screen.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                {screen.caption}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </Container>
+</section>

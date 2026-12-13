@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import alertsImg from '../assets/alerts.png';
+import Button from './Button.astro';
+import Container from './Container.astro';
+import { CHROME_STORE_URL } from '../config';
+---
+
+<section class="overflow-x-clip py-12 sm:py-16 lg:py-20">
+  <Container>
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Copy column -->
+      <div class="lg:col-span-7">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-sand-light px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-deep"
+        >
+          <span class="h-2 w-2 shrink-0 rounded-full bg-olive" aria-hidden="true"></span>
+          FOR SRI LANKAN JOB SEEKERS
+        </p>
+
+        <h1
+          class="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
+        >
+          Never miss your dream job in Sri Lanka again.
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          TopJobs, XpressJobs, Rooster, TimesJobs and Jobseeker, scanned automatically. Get a
+          desktop notification the moment a vacancy matches your keywords.
+        </p>
+
+        <div class="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+          <Button variant="primary" href={CHROME_STORE_URL} external class="w-full sm:w-auto">
+            Add to Chrome — It's 100% Free
+          </Button>
+          <Button variant="outline" href="#try-popup" class="w-full sm:w-auto">
+            Try the popup
+          </Button>
+        </div>
+
+        <p class="mt-6 text-sm font-medium leading-relaxed text-muted">
+          Works on Chrome, Brave &amp; Edge · Zero sign-up required · 100% privacy-first.
+        </p>
+      </div>
+
+      <!-- Visual column -->
+      <div class="lg:col-span-5">
+        <div class="relative mx-auto w-full max-w-[440px] px-2 pt-2 sm:px-4 sm:pt-4">
+          <!-- Tilted sand backdrop shape -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-2 top-2 bottom-12 -rotate-3 rounded-3xl bg-sand"
+          >
+          </div>
+
+          <!-- White rounded frame with screenshot -->
+          <div
+            class="relative rounded-2xl border border-line-soft bg-white p-3 shadow-card sm:p-4"
+          >
+            <Image
+              src={alertsImg}
+              alt="Job Alert LK Chrome extension popup displaying recent matching job alerts from Sri Lankan job portals"
+              width={alertsImg.width}
+              height={alertsImg.height}
+              widths={[400, 760]}
+              sizes="(max-width: 640px) calc(100vw - 4rem), 408px"
+              format="webp"
+              class="block h-auto w-full rounded-xl border border-line-soft"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+            />
+          </div>
+
+          <!-- Dark desktop notification banner -->
+          <div
+            class="relative mt-4 flex items-center gap-3.5 rounded-2xl border border-deep bg-ink px-4 py-3.5 text-cream shadow-card"
+            role="status"
+            aria-label="Example desktop notification: New match from TopJobs.lk, React Developer, View and Apply"
+          >
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brown text-cream"
+              aria-hidden="true"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-medium tracking-wide text-sand">
+                New match · TopJobs.lk
+              </p>
+              <p class="mt-0.5 text-sm font-semibold text-white sm:text-base">
+                React Developer — View &amp; Apply
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

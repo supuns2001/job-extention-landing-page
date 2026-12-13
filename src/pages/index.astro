@@ -1,0 +1,90 @@
+---
+import { getImage } from 'astro:assets';
+import alertsImg from '../assets/alerts.png';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import SitesStrip from '../components/SitesStrip.astro';
+import PainSolution from '../components/PainSolution.astro';
+import Features from '../components/Features.astro';
+import Screens from '../components/Screens.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import PopupPreview from '../components/PopupPreview';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import { CHROME_STORE_URL, SITE_CONFIG } from '../config';
+import { FAQS } from '../data/faq';
+
+const heroPreload = await getImage({
+  src: alertsImg,
+  widths: [400, 760],
+  format: 'webp',
+});
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE_CONFIG.name,
+  applicationCategory: 'BrowserApplication',
+  operatingSystem: 'Chrome, Windows, macOS, Linux',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  url: CHROME_STORE_URL,
+  description:
+    'Free Chrome extension (also Brave and Edge) that watches TopJobs.lk, Xpress.jobs, Rooster.jobs, TimesJobs.lk and Jobseeker.lk every 15 minutes and sends a desktop notification when a vacancy matches your keywords or categories.',
+};
+
+const faqPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Job Alert LK — Free Chrome Extension for Sri Lankan Job Seekers"
+  description="TopJobs, XpressJobs, Rooster, TimesJobs and Jobseeker, scanned automatically. Get a desktop notification the moment a vacancy matches your keywords."
+>
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href={heroPreload.src}
+      imagesrcset={heroPreload.srcSet.attribute}
+      imagesizes="(max-width: 640px) calc(100vw - 4rem), 408px"
+      fetchpriority="high"
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareApplicationSchema)}
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPageSchema)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <Hero />
+  <SitesStrip />
+  <PainSolution />
+  <Features />
+  <Screens />
+  <HowItWorks />
+  <PopupPreview client:visible />
+  <Faq />
+  <FinalCta />
+
+  <Footer slot="footer" />
+</BaseLayout>

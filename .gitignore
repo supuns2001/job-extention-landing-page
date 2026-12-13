@@ -1,0 +1,36 @@
+# build output
+dist/
+
+# generated types and cache
+.astro/
+*.tsbuildinfo
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# hosting / deployment caches
+.vercel/
+.netlify/
+.wrangler/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor / IDE folders
+.idea/
+*.swp
+*.swo

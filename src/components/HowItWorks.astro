@@ -1,0 +1,68 @@
+---
+import Container from './Container.astro';
+
+interface StepItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const steps: StepItem[] = [
+  {
+    number: '1',
+    title: 'Install in 1 click',
+    description:
+      'Add Job Alert LK to Chrome, Brave, or Edge from the Chrome Web Store. No sign-up or account needed.',
+  },
+  {
+    number: '2',
+    title: 'Set preferences',
+    description:
+      'Choose from 31 job categories, add your own keywords, and pick which Sri Lankan job portals to watch.',
+  },
+  {
+    number: '3',
+    title: 'Get instant alerts',
+    description:
+      'Sites are checked every 15 minutes in the background. Click View & Apply straight from the notification.',
+  },
+];
+---
+
+<section id="how" aria-labelledby="how-heading" class="border-y border-line bg-sand py-16 sm:py-20">
+  <Container>
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-sand-text">
+        HOW IT WORKS
+      </p>
+      <h2
+        id="how-heading"
+        class="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl"
+      >
+        Set up in under a minute
+      </h2>
+    </div>
+
+    <ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+      {
+        steps.map((step) => (
+          <li class="flex flex-col rounded-2xl border border-line bg-cream p-6 shadow-soft sm:p-7">
+            <span
+              class="font-display text-5xl font-bold leading-none text-brown"
+              aria-hidden="true"
+            >
+              {step.number}
+            </span>
+            <h3 class="mt-5 font-display text-xl font-semibold leading-snug text-ink">
+              <span class="sr-only">Step {step.number}: </span>
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+              {step.description}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</section>

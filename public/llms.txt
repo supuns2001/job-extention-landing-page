@@ -1,0 +1,39 @@
+# Job Alert LK
+
+> Free, privacy-first Chrome extension (also compatible with Brave and Microsoft Edge) that monitors five major Sri Lankan job portals every 15 minutes and sends instant desktop notifications when new vacancies match a user's keywords or categories.
+
+## What It Does
+- Automatically scans Sri Lankan job portals every 15 minutes in the background.
+- Sends real-time desktop notifications with a direct View & Apply action when a matching job is published.
+- Filters listings by 31 built-in job categories or custom keywords (such as React, Intern, Accountant, Sysco, WSO2, Associate QA, or Remote).
+- Lets users bookmark and save vacancies locally inside the extension popup.
+- Lightweight footprint under 150KB with minimal RAM and battery usage.
+
+## Supported Job Sites
+- TopJobs.lk
+- Xpress.jobs
+- Rooster.jobs
+- TimesJobs.lk
+- Jobseeker.lk
+
+## Supported Browsers
+- Google Chrome
+- Brave
+- Microsoft Edge (and other Chromium-based desktop browsers on Windows, macOS, and Linux)
+
+## Pricing
+- 100% free (0 USD). No paid tiers, subscriptions, or paywalls.
+
+## Privacy Approach
+- No account, email address, or password required.
+- All user preferences, filters, saved jobs, and alert history stay locally inside the user's browser.
+- Zero tracking scripts and no external user data collection.
+
+## Links
+- Install (Chrome Web Store): [CHROME_STORE_URL]
+- Website: https://jobalert.lk/
+- Privacy Policy: https://jobalert.lk/privacy
+- Terms of Service: https://jobalert.lk/terms
+- GitHub: [GITHUB_URL]
+- LinkedIn: [LINKEDIN_URL]
+- Contact: [EMAIL]

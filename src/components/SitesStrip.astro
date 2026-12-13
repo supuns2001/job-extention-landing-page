@@ -1,0 +1,31 @@
+---
+import Container from './Container.astro';
+
+const supportedSites = [
+  'TopJobs.lk',
+  'Xpress.jobs',
+  'Rooster.jobs',
+  'TimesJobs.lk',
+  'Jobseeker.lk',
+] as const;
+---
+
+<section id="sites" aria-labelledby="sites-heading" class="border-y border-line bg-sand py-10 sm:py-12">
+  <Container>
+    <h2 id="sites-heading" class="sr-only">Supported Sri Lankan job sites</h2>
+    <ul
+      class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:gap-x-12 lg:gap-x-16"
+    >
+      {
+        supportedSites.map((site) => (
+          <li class="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            {site}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-5 text-center text-sm font-medium text-sand-text">
+      Over 5,000+ active vacancies monitored daily across Sri Lanka.
+    </p>
+  </Container>
+</section>

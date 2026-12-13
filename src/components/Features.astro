@@ -1,0 +1,79 @@
+---
+import Container from './Container.astro';
+
+interface FeatureItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const features: FeatureItem[] = [
+  {
+    number: '01',
+    title: 'Real-time desktop alerts',
+    description:
+      'Get a desktop notification as soon as a matching vacancy lands on any of the five Sri Lankan job portals.',
+  },
+  {
+    number: '02',
+    title: 'Smart category and keyword filter',
+    description:
+      'Pick from 31 categories or add your own keywords like Sysco, WSO2, Associate QA, or Remote.',
+  },
+  {
+    number: '03',
+    title: 'Bookmark and save jobs',
+    description:
+      'Save roles that catch your eye right in the popup so you can review and apply whenever you are ready.',
+  },
+  {
+    number: '04',
+    title: 'Zero-lag and battery-friendly',
+    description:
+      'Lightweight at under 150KB, checking sites every 15 minutes in the background without slowing down Chrome.',
+  },
+  {
+    number: '05',
+    title: '100% privacy-first',
+    description:
+      'No email, password or account required. Everything stays locally inside your browser.',
+  },
+];
+---
+
+<section id="features" aria-labelledby="features-heading" class="border-t border-line-soft py-16 sm:py-20">
+  <Container>
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-olive-text">
+        FEATURES
+      </p>
+      <h2
+        id="features-heading"
+        class="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl"
+      >
+        Everything you need to catch new roles first
+      </h2>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => (
+          <article class="flex flex-col rounded-2xl border border-sand bg-white p-6 shadow-soft sm:p-7">
+            <span
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand font-display text-base font-bold text-sand-text"
+              aria-hidden="true"
+            >
+              {feature.number}
+            </span>
+            <h3 class="mt-5 font-display text-xl font-semibold leading-snug text-ink">
+              {feature.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+              {feature.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</section>

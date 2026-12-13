@@ -1,0 +1,44 @@
+---
+import Container from './Container.astro';
+import { GITHUB_URL, LINKEDIN_URL } from '../config';
+
+interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const footerLinks: FooterLink[] = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms', href: '/terms' },
+  { label: 'GitHub', href: GITHUB_URL, external: true },
+  { label: 'LinkedIn', href: LINKEDIN_URL, external: true },
+];
+---
+
+<footer class="border-t border-line-soft bg-cream py-8 sm:py-10">
+  <Container as="div" class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+    <p class="text-sm text-muted">
+      Copyright &copy; 2026 Job Alert Extension.
+    </p>
+
+    <nav aria-label="Footer navigation">
+      <ul class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-4">
+        {
+          footerLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex min-h-[44px] items-center rounded-lg px-2.5 text-sm font-medium text-muted transition-colors hover:bg-sand-light hover:text-ink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </Container>
+</footer>
